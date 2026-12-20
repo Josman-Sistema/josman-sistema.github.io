@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=ac_unit,arrow_back,back_hand,block,chat,check_circle,close,do_not_disturb_on,dry_cleaning,expand_more,flip,iron,mode_fan_off,search,sell,share,straighten,wb_shade,zoom_in&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=arrow_back,chat,check_circle,close,expand_more,search,sell,share,shopping_bag,straighten,zoom_in&display=block" rel="stylesheet">
 <script src="config.js"></script>
 <style>
   :root {
@@ -350,6 +350,73 @@
   body.encarro #cerrar { visibility:hidden; }
   .cmcat .qx, .cmfil .qx { display:flex; align-items:center; justify-content:center; width:22px; height:22px; margin:-2px -4px -2px 2px; border-radius:50%; font-size:16px; }
   .cmcat.on .qx, .cmfil.on .qx { background:rgba(255,255,255,.18); }
+  /* v8 (032): ficha estilo tienda (foto a todo el ancho, talla + cantidad, barra fija) y cuidados con símbolos */
+  .hoja.ficha { padding:0; max-width:1080px; }
+  .dtop { position:sticky; top:0; z-index:8; height:0; display:flex; align-items:flex-start; gap:8px; padding:0 12px; }
+  .dtop .sp { flex:1; }
+  .rb { position:relative; flex:0 0 auto; margin-top:10px; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer;
+        background:rgba(255,255,255,.86); color:#2B2B2B; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 6px rgba(0,0,0,.18);
+        -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .rb .bd { position:absolute; top:-3px; right:-3px; min-width:19px; height:19px; border-radius:999px; background:var(--verde); color:#fff;
+            font-size:11px; font-weight:700; line-height:19px; padding:0 5px; }
+  .rb.salta { animation:salta .45s ease; }
+  @keyframes salta { 30% { transform:scale(1.22); } 60% { transform:scale(.94); } }
+  .ficha .dgrid { gap:0; }
+  .ficha .car .pista { border-radius:0; aspect-ratio:4/5; max-height:none; }
+  @media (max-width:699px) { .ficha .car .pista { max-height:80vh; } }
+  .ctr2 { position:absolute; right:12px; bottom:12px; background:rgba(0,0,0,.55); color:#fff; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; pointer-events:none; }
+  .ficha .sl { position:relative; background-size:cover; background-position:center; }
+  .sl .tetq, .sl .sinf { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.55); color:#fff; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; }
+  .dinfo { padding:14px 16px 6px; }
+  .ficha .rel { padding:0 16px; }
+  .ficha .dbar { margin:18px 0 0; }
+  .minis { display:none; }
+  .mini { flex:0 0 58px; height:72px; border-radius:8px; border:1px solid var(--linea); background-color:var(--linea); background-size:cover; background-position:center; padding:0; cursor:pointer; opacity:.65; }
+  .mini.on { opacity:1; outline:2px solid var(--texto); outline-offset:2px; }
+  @media (min-width:700px) {
+    .ficha .dgrid { grid-template-columns:1.1fr 1fr; gap:28px; padding:64px 22px 0; align-items:start; }
+    .ficha .galcol { position:sticky; top:12px; }
+    .ficha .car .pista { border-radius:12px; max-height:78vh; }
+    .minis { display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding:3px; scrollbar-width:none; }
+    .minis::-webkit-scrollbar { display:none; }
+    .dinfo { padding:0; }
+    .ficha .rel { padding:0 22px; }
+  }
+  .prow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px; }
+  .prow .precio { margin:0; }
+  .pkt { font-size:12px; font-weight:700; color:var(--oferta); border:1px solid var(--oferta); border-radius:999px; padding:3px 9px; }
+  .pkt:empty { display:none; }
+  .tallas2 { display:flex; flex-wrap:wrap; gap:10px 8px; margin-top:2px; }
+  .tallas2.falta .top:not(.ag) { animation:tiembla .4s; border-color:#B4472E; }
+  @keyframes tiembla { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
+  .tw { display:flex; flex-direction:column; align-items:center; min-width:54px; }
+  .tw small { font-size:11px; color:var(--suave); margin-top:3px; }
+  .tw small.poco { color:#B4532A; font-weight:700; }
+  .top { position:relative; min-width:54px; height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--linea); background:var(--tarjeta);
+         color:var(--texto); font-size:15px; font-weight:600; font-family:inherit; cursor:pointer; }
+  .top[aria-pressed="true"] { background:var(--acento); color:var(--acento-txt); border-color:var(--acento); }
+  .top.ag { text-decoration:line-through; opacity:.4; cursor:not-allowed; background:transparent; }
+  .top .bd { position:absolute; right:-6px; top:-6px; min-width:18px; height:18px; border-radius:999px; background:var(--verde); color:#fff; font-size:11px; line-height:18px; padding:0 4px; }
+  .cant2 { display:inline-flex; gap:0; border:1px solid var(--linea); border-radius:12px; background:var(--tarjeta); overflow:hidden; }
+  .cant2 button { border:0; border-radius:0; background:transparent; width:46px; height:44px; font-size:22px; color:var(--texto); }
+  .cant2 button:disabled { opacity:.3; }
+  .cant2 input { width:54px; height:44px; border:0; border-left:1px solid var(--linea); border-right:1px solid var(--linea); text-align:center; font-size:17px;
+                 font-weight:600; background:transparent; color:var(--texto); font-family:inherit; -moz-appearance:textfield; appearance:textfield; }
+  .cant2 input::-webkit-inner-spin-button, .cant2 input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  .ficha .packs { margin-top:14px; }
+  .ficha .tela { margin:12px 0 0; color:var(--suave); }
+  .dbar-t span { display:block; font-size:13px; }
+  .dbar-t span.ahorro { color:var(--verde); font-weight:700; }
+  .ficha .dbar .pedir { padding:14px 22px; font-size:16px; }
+  #toast.con { display:flex; align-items:center; gap:12px; border-radius:14px; padding:9px 9px 9px 16px; max-width:calc(100% - 32px); width:max-content; }
+  #toast .tver { border:0; background:var(--acento-txt); color:var(--acento); border-radius:999px; padding:7px 12px; font-weight:700; font-size:13px; white-space:nowrap; cursor:pointer; }
+  .cuis { display:grid; grid-template-columns:repeat(auto-fill, minmax(86px, 1fr)); gap:14px 8px; margin:8px 0 14px; }
+  .cui { display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:12px; color:var(--texto); line-height:1.25; }
+  .cui svg { width:40px; height:40px; }
+  .foto.sinfoto { background-size:cover; background-position:center; }
+  .sw .cn { font-size:13px; color:var(--suave); }
+  #hero.propia { aspect-ratio:16/9; }
+  @media (max-width:599px) { #hero.propia { aspect-ratio:4/3; } }
 </style>
 </head>
 <body>
@@ -436,29 +503,39 @@
 <div id="visor" role="dialog" aria-modal="true" aria-label="Fotos a pantalla completa"></div>
 
 <div id="det" role="dialog" aria-modal="true" aria-label="Detalle del producto">
-  <div class="hoja">
-    <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+  <div class="hoja ficha">
+    <div class="dtop">
+      <button type="button" class="rb" id="cerrar" aria-label="Volver al catálogo"><span class="ms">arrow_back</span></button>
+      <span class="sp"></span>
+      <button type="button" class="rb" id="compartir" aria-label="Compartir este producto"><span class="ms">share</span></button>
+      <button type="button" class="rb" id="d_bolsa" aria-label="Ver mi pedido"><span class="ms">shopping_bag</span><span class="bd" id="d_bolsa_n"></span></button>
+    </div>
     <div class="dgrid">
-      <div>
+      <div class="galcol">
         <div class="car" id="car"></div>
-        <div id="bloqueColor"><div class="etq">Color · <span class="coln" id="d_col_n"></span></div><div class="telas" id="d_colores"></div></div>
+        <div class="minis" id="d_minis"></div>
       </div>
-      <div>
+      <div class="dinfo">
         <h2 class="t serif" id="d_nom"></h2>
         <p class="cm" id="d_cm"></p>
-        <p class="tela" id="d_tela"></p>
-        <div class="precio" id="d_precio"></div>
+        <div class="prow"><div class="precio" id="d_precio"></div><span class="pkt" id="d_pkt"></span></div>
+        <div id="bloqueColor"><div class="etq">Color · <span class="coln" id="d_col_n"></span></div><div class="telas" id="d_colores"></div></div>
         <div id="bloqueVer"><div class="etq" id="d_ver_t">Versión</div><div class="opts" id="d_ver"></div></div>
+        <div class="etqf"><div class="etq">Talla</div><button type="button" class="guia" id="d_guia" style="display:none"><span class="ms" style="font-size:18px">straighten</span> Guía de tallas</button></div>
+        <div class="tallas2" id="d_tallas"></div>
+        <div class="etq">Cantidad</div>
+        <div class="cant cant2" id="d_cant">
+          <button type="button" id="d_menos" aria-label="Menos">−</button>
+          <input id="d_q" type="number" inputmode="numeric" min="1" value="1" aria-label="Cantidad">
+          <button type="button" id="d_mas" aria-label="Más">+</button>
+        </div>
         <div class="packs" id="d_packs" style="display:none"></div>
-        <div class="etqf"><div class="etq">Tallas y cantidades</div><button type="button" class="guia" id="d_guia" style="display:none"><span class="ms" style="font-size:18px">straighten</span> Guía de tallas</button></div>
-        <div id="d_tallas"></div>
-        <div class="total" id="d_total"></div>
-        <button type="button" class="comp" id="compartir"><span class="ms" style="font-size:18px">share</span> Compartir este producto</button>
+        <p class="tela" id="d_tela"></p>
         <div class="det" id="d_det"></div>
       </div>
     </div>
     <div class="rel" id="d_rel"></div>
-    <div class="dbar" id="dbar"><div class="dbar-t" id="dbar_t">Elige talla y cantidad</div><button type="button" class="pedir" id="dbar_ok" aria-disabled="true">Ver mi pedido</button></div>
+    <div class="dbar" id="dbar"><div class="dbar-t" id="dbar_t"></div><button type="button" class="pedir" id="dbar_ok">Agregar al pedido</button></div>
   </div>
 </div>
 
@@ -879,45 +956,104 @@
     return b;
   }
 
+  // ---------- Una tarjeta por color (032): cada color del grupo con su foto ----------
+  function pasaFiltrosP(p) { return Object.keys(S.f).every(function (a) { return p.caracteristicas.some(function (c) { return c.valor_id === S.f[a]; }); }); }
+  function coloresDeGrupo(g) {
+    var t = norm(S.q).trim(), pal = t ? t.split(/\s+/) : [], vistos = {}, l = [];
+    g.productos.forEach(function (p, pi) {
+      if (!pasaFiltrosP(p) || !conTalla(p)) return;
+      p.colores.forEach(function (c, ci) {
+        var k = c.id || '';
+        if (vistos[k]) return;
+        if (S.ta && !c.tallas.some(function (x) { return x.s > 0 && norm(x.t) === norm(S.ta); })) return;
+        var txt = norm([g.nombre, g.cat, c.nombre].concat(p.caracteristicas.map(function (x) { return x.valor; })).join(' '));
+        if (!pal.every(function (w) { return txt.indexOf(w) >= 0; })) return;
+        var ps = c.tallas.filter(function (x) { return x.s > 0 && (!S.ta || norm(x.t) === norm(S.ta)); }).map(function (x) { return x.p; });
+        vistos[k] = 1; l.push({ g: g, p: p, pi: pi, c: c, ci: ci, min: Math.min.apply(null, ps) });
+      });
+    });
+    return l;
+  }
+  function tarjetaColor(it) {
+    var g = it.g, c = it.c;
+    var b = mk('button', 'prod'); b.type = 'button';
+    b.setAttribute('aria-label', 'Ver ' + g.nombre + (c.nombre ? ' ' + c.nombre : ''));
+    var f = mk('div', 'foto'), fs = c.f.slice(0, 2);
+    if (fs.length) {
+      var p2 = mk('div', 'p2' + (fs.length > 1 ? ' dos' : ''));
+      fs.forEach(function (x, i) { var im = document.createElement('img'); im.alt = i ? '' : g.nombre + ' ' + (c.nombre || ''); im.loading = 'lazy'; im.decoding = 'async'; im.src = fotoDe(x, 'm'); p2.appendChild(im); });
+      f.appendChild(p2);
+      if (fs.length > 1) { var dt = mk('div', 'dots'); dt.appendChild(mk('i')); dt.appendChild(mk('i')); f.appendChild(dt); }
+    } else { f.classList.add('sinfoto'); pintarMuestra(f, c.id, c.nombre, telaGrupo(g, c.id)); }
+    var stock = 0; c.tallas.forEach(function (t) { stock += t.s; });
+    var pk = (g.packs || [])[0] || null, et = mk('div', 'etqs');
+    if (g.nuevo) et.appendChild(mk('span', 'etiq nue', 'Nuevo'));
+    if (pk) et.appendChild(mk('span', 'etiq pk', 'Pack ' + pk.cantidad + ' x ' + sol(pk.precio)));
+    if (stock > 0 && stock <= 3) et.appendChild(mk('span', 'etiq ult', 'Últimas'));
+    if (et.firstChild) f.appendChild(et);
+    var inf = mk('div', 'inf');
+    inf.appendChild(mk('p', 'nom serif', g.nombre));
+    if (c.nombre) {
+      var sw = mk('div', 'sw'), i = mk('i'); i.title = c.nombre;
+      if (pintarMuestra(i, c.id, c.nombre, telaGrupo(g, c.id))) sw.appendChild(i);
+      sw.appendChild(mk('small', 'cn', c.nombre)); inf.appendChild(sw);
+    }
+    var varia = c.tallas.some(function (t) { return t.s > 0 && t.p !== it.min; }) || g.productos.some(function (x) { return x !== it.p && x.colores.some(function (cc) { return cc.id === c.id; }); });
+    inf.appendChild(mk('div', 'pr', (varia ? 'Desde ' : '') + sol(it.min)));
+    b.appendChild(f); b.appendChild(inf);
+    b.addEventListener('click', function () { abrir(g, it.pi, it.ci); });
+    return b;
+  }
+
   function dibujar() {
-    var lista = visibles(), g = $('grid');
-    if (S.ord === 'menor') lista.sort(function (a, b) { return a.min - b.min; });
-    else if (S.ord === 'mayor') lista.sort(function (a, b) { return b.min - a.min; });
-    else if (S.ord === 'az') lista.sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
-    else if (S.ord === 'vendidos') lista.sort(function (a, b) { return a.vendido - b.vendido || a.gi - b.gi; });
+    var lista = visibles(), g = $('grid'), porColor = DATA && DATA.tarjetas !== 'grupo';
+    var items = porColor ? [] : lista;
+    if (porColor) lista.forEach(function (x) { coloresDeGrupo(x).forEach(function (it) { items.push(it); }); });
+    function min(x) { return porColor ? x.min : x.min; }
+    function grp(x) { return porColor ? x.g : x; }
+    if (S.ord === 'menor') items.sort(function (a, b) { return min(a) - min(b); });
+    else if (S.ord === 'mayor') items.sort(function (a, b) { return min(b) - min(a); });
+    else if (S.ord === 'az') items.sort(function (a, b) { return grp(a).nombre.localeCompare(grp(b).nombre); });
+    else if (S.ord === 'vendidos') items.sort(function (a, b) { return grp(a).vendido - grp(b).vendido || grp(a).gi - grp(b).gi; });
     g.innerHTML = ''; $('estado').textContent = '';
-    lista.forEach(function (x) { g.appendChild(tarjeta(x)); });
+    items.forEach(function (x) { g.appendChild(porColor ? tarjetaColor(x) : tarjeta(x)); });
     var filtros = Object.keys(S.f).length || S.cat || S.ta || S.q;
-    $('cuenta').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos') + (S.ta ? ' · talla ' + S.ta : '');
+    $('cuenta').textContent = items.length + (items.length === 1 ? ' producto' : ' productos') + (S.ta ? ' · talla ' + S.ta : '');
     $('hero').style.display = (!filtros && HERO) ? 'block' : 'none';
-    if (!lista.length) $('estado').textContent = GRUPOS.length ?
+    if (!items.length) $('estado').textContent = GRUPOS.length ?
       (S.ta ? 'No hay productos en talla ' + S.ta + ' con ese filtro.' : 'No encontramos productos con ese filtro.') : 'Por ahora no hay productos disponibles. ¡Vuelve pronto!';
   }
 
-  // ---------- Portada de colección ----------
+  // ---------- Portada: una colección o un grupo, con foto propia (029 y 032) ----------
   var HERO = null;
   function pintarHero() {
-    var h = $('hero'), po = DATA.portada; HERO = null; h.innerHTML = '';
+    var h = $('hero'), po = DATA.portada; HERO = null; h.innerHTML = ''; h.classList.remove('propia');
     if (!po) { h.style.display = 'none'; return; }
-    var gs = GRUPOS.filter(function (g) { return g.productos.some(function (p) { return p.caracteristicas.some(function (c) { return c.valor_id === po.valor_id; }); }); });
+    var gs = po.familia_id
+      ? GRUPOS.filter(function (g) { return g.id === po.familia_id; })
+      : GRUPOS.filter(function (g) { return g.productos.some(function (p) { return p.caracteristicas.some(function (c) { return c.valor_id === po.valor_id; }); }); });
     if (!gs.length) { h.style.display = 'none'; return; }
     var foto = null, atributo = '';
+    if (!po.familia_id) gs.forEach(function (g) { g.productos.forEach(function (p) { p.caracteristicas.forEach(function (c) { if (c.valor_id === po.valor_id) atributo = c.atributo; }); }); });
     gs.some(function (g) { return g.productos.some(function (p) {
-      p.caracteristicas.forEach(function (c) { if (c.valor_id === po.valor_id) atributo = c.atributo; });
       return p.colores.some(function (c) { if (c.f[0]) { foto = c.f[0]; return true; } return false; });
     }); });
-    HERO = { valor: po.valor_id, atributo: atributo };
-    if (foto) { var im = document.createElement('img'); im.alt = po.nombre; im.src = fotoDe(foto, 'g'); h.appendChild(im); }
+    HERO = po.familia_id ? { grupo: gs[0] } : { valor: po.valor_id, atributo: atributo };
+    var src = po.foto ? urlFoto(window.innerWidth > 900 ? po.foto : (po.foto_mediana || po.foto)) : (foto ? fotoDe(foto, 'g') : '');
+    if (po.foto) h.classList.add('propia');
+    if (src) { var im = document.createElement('img'); im.alt = po.nombre; im.src = src; im.fetchPriority = 'high'; h.appendChild(im); }
     var tx = mk('div', 'tx');
-    tx.appendChild(mk('small', '', 'Colección'));
+    tx.appendChild(mk('small', '', po.familia_id ? 'Destacado' : 'Colección'));
     tx.appendChild(mk('b', 'serif', po.nombre));
     if (po.descripcion) tx.appendChild(mk('span', 'd', po.descripcion));
-    tx.appendChild(mk('span', 'bt', 'Ver colección'));
+    tx.appendChild(mk('span', 'bt', po.familia_id ? 'Ver producto' : 'Ver colección'));
     h.appendChild(tx);
-    h.setAttribute('aria-label', 'Ver colección ' + po.nombre);
+    h.setAttribute('aria-label', (po.familia_id ? 'Ver ' : 'Ver colección ') + po.nombre);
   }
   $('hero').addEventListener('click', function () {
-    if (!HERO) return; S.f = {}; S.f[HERO.atributo] = HERO.valor; chips(); dibujar(); window.scrollTo(0, 0);
+    if (!HERO) return;
+    if (HERO.grupo) { abrir(HERO.grupo, 0, 0); return; }
+    S.f = {}; S.f[HERO.atributo] = HERO.valor; chips(); dibujar(); window.scrollTo(0, 0);
   });
 
   // ---------- Pie: redes, WhatsApp y dirección (sin logos de marcas) ----------
@@ -937,30 +1073,55 @@
     if (r.firstChild) p.appendChild(r);
   }
 
-  // ---------- Ficha del grupo ----------
+  // ---------- Ficha del producto, estilo tienda (032) ----------
+  // Arriba: un carrusel con las fotos de TODOS los colores de la versión (la tela, al final
+  // de cada color). El color elegido se mueve con la foto. Abajo: color, corte, talla,
+  // cantidad, el aviso del pack y una barra fija con el total y «Agregar al pedido».
   function colorActual() { return D.p.colores[D.ci]; }
   function abrir(g, pi, ci) {
-    D = { g: g, p: g.productos[pi] || g.productos[0], ci: 0, foto: 0 };
+    var yaAbierta = $('det').style.display === 'block';
+    D = { g: g, p: g.productos[pi] || g.productos[0], ci: 0, foto: 0, talla: '', q: 1, slides: [] };
     D.ci = ci > 0 && ci < D.p.colores.length ? ci : 0;
+    if (S.ta) colorActual().tallas.forEach(function (t) { if (t.s > 0 && norm(t.t) === norm(S.ta)) D.talla = t.v.talla_id; });
     $('d_nom').textContent = g.nombre;
     $('det').style.display = 'block'; $('det').scrollTop = 0;
     document.body.style.overflow = 'hidden';
-    pintarVersiones(); pintarColores(); pintarCarrusel(); pintarFicha(); pintarDetalles(); pintarRelacionados();
-    $('cerrar').focus();
+    if (!yaAbierta) marcarCapa();
+    pintarVersiones(); pintarColores(); pintarCarrusel(true); pintarFicha(); pintarDetalles(); pintarRelacionados();
+    $('cerrar').focus({ preventScroll: true });
   }
-  function cerrar() { $('det').style.display = 'none'; document.body.style.overflow = ''; D.g = null; }
-  $('cerrar').addEventListener('click', cerrar);
-  $('det').addEventListener('click', function (e) { if (e.target === $('det')) cerrar(); });
+  function cerrar() { $('det').style.display = 'none'; document.body.style.overflow = ''; D.g = null; capaCerrada(); }
+  $('cerrar').addEventListener('click', atras);
+  $('det').addEventListener('click', function (e) { if (e.target === $('det')) atras(); });
+  $('d_bolsa').addEventListener('click', abrirCarro);
+
+  // ---------- Botón «atrás» del teléfono = la ← de la página ----------
+  // Una sola entrada en el historial mientras haya algo abierto: el botón atrás cierra la
+  // capa de arriba (foto en grande → tela → guía → pedido → ficha) y nunca sale del catálogo.
+  var HIST = { puesto: false, ignorar: false };
+  var CAPAS = ['visor', 'telav', 'guia', 'listo', 'cart', 'det'];
+  function capasAbiertas() { return CAPAS.filter(function (id) { return $(id).style.display === 'block'; }); }
+  function marcarCapa() { if (HIST.puesto) return; try { history.pushState({ josman: 1 }, ''); HIST.puesto = true; } catch (e) { } }
+  function capaCerrada() { if (HIST.puesto && !capasAbiertas().length) { HIST.puesto = false; HIST.ignorar = true; history.back(); } }
+  function cerrarCapa(id) {
+    if (id === 'visor') cerrarVisor(); else if (id === 'telav') cerrarTela(); else if (id === 'guia') cerrarGuia();
+    else if (id === 'listo') cerrarListo(); else if (id === 'cart') cerrarCarro(); else if (id === 'det') cerrar();
+  }
+  function atras() { var a = capasAbiertas(); if (a.length) cerrarCapa(a[0]); }
+  window.addEventListener('popstate', function () {
+    if (HIST.ignorar) { HIST.ignorar = false; return; }
+    HIST.puesto = false;
+    var a = capasAbiertas(); if (!a.length) return;
+    cerrarCapa(a[0]);
+    if (capasAbiertas().length) marcarCapa();
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if ($('visor').style.display === 'block') cerrarVisor();
-      else if ($('telav').style.display === 'block') cerrarTela();
-      else if ($('guia').style.display === 'block') cerrarGuia();
-      else if ($('listo').style.display === 'block') cerrarListo();
-      else if ($('cart').style.display === 'block') cerrarCarro();
-      else cerrar();
-    } else if ($('visor').style.display === 'block' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    if (e.key === 'Escape') { if (capasAbiertas().length) atras(); }
+    else if ($('visor').style.display === 'block' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       var pi = $('visor').querySelector('.pista'); pi.scrollTo({ left: pi.scrollLeft + (e.key === 'ArrowRight' ? 1 : -1) * pi.clientWidth, behavior: 'smooth' });
+    } else if ($('det').style.display === 'block' && capasAbiertas().length === 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')
+               && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) {
+      irFoto(D.foto + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
 
@@ -976,15 +1137,17 @@
       var n = unidadesProducto(p); if (n) b.appendChild(mk('span', 'bd', n));
       b.setAttribute('aria-pressed', p === D.p ? 'true' : 'false');
       b.addEventListener('click', function () {
-        var nombre = colorActual() ? colorActual().nombre : '';
+        if (p === D.p) return;
+        var nombre = colorActual() ? colorActual().nombre : '', talla = tallaNombre();
         D.p = p; D.ci = 0; p.colores.forEach(function (c, i) { if (c.nombre === nombre) D.ci = i; });
-        pintarVersiones(); pintarColores(); pintarCarrusel(); pintarFicha(); pintarDetalles();
+        D.talla = ''; colorActual().tallas.forEach(function (t) { if (t.s > 0 && t.t === talla) D.talla = t.v.talla_id; });
+        pintarVersiones(); pintarColores(); pintarCarrusel(true); pintarFicha(); pintarDetalles();
       });
       cont.appendChild(b);
     });
   }
-  // Carrusel de telas: un cuadradito con la tela real por color. Primer toque elige el
-  // color; tocar el elegido abre la tela en grande (textura, tela y composición).
+  // Cuadraditos de tela por color. Tocar uno lleva el carrusel a sus fotos; tocar el
+  // elegido abre la tela en grande (textura, tela y composición). Sin stock: apagado.
   function pintarColores() {
     var p = D.p, cont = $('d_colores'), antes = cont.scrollLeft; cont.innerHTML = '';
     var mostrar = p.colores.length > 1 || (p.colores[0] && p.colores[0].nombre);
@@ -1000,11 +1163,23 @@
       b.setAttribute('aria-pressed', i === D.ci ? 'true' : 'false');
       b.addEventListener('click', function () {
         if (i === D.ci) { abrirTela(i); return; }
-        D.ci = i; D.foto = 0; pintarColores(); pintarCarrusel(); pintarFicha();
+        elegirColor(i, true);
       });
       cont.appendChild(b);
     });
     cont.scrollLeft = antes;
+    var sel = cont.children[D.ci];
+    if (sel && (sel.offsetLeft < cont.scrollLeft || sel.offsetLeft + sel.offsetWidth > cont.scrollLeft + cont.clientWidth)) cont.scrollLeft = sel.offsetLeft - 8;
+  }
+  function tallaNombre() { var n = ''; if (D.talla) colorActual().tallas.forEach(function (t) { if (t.v.talla_id === D.talla) n = t.t; }); return n; }
+  // Elige un color: la talla se queda si ese color la tiene; si [mover], el carrusel va a sus fotos.
+  function elegirColor(i, mover) {
+    if (i === D.ci) return;
+    var talla = D.talla; D.ci = i; D.talla = '';
+    colorActual().tallas.forEach(function (t) { if (t.s > 0 && t.v.talla_id === talla) D.talla = talla; });
+    pintarColores(); pintarFicha();
+    if (mover) { var k = -1; D.slides.forEach(function (s, j) { if (k < 0 && s.ci === i) k = j; }); if (k >= 0) irFoto(k, true); }
+    else marcarFoto(D.foto);
   }
   function telaDe(p, colorId) { return (p.tela || {})[colorId || ''] || null; }
   function abrirTela(i) {
@@ -1021,26 +1196,26 @@
     fila('Color', c.nombre);
     var ok = $('telav_ok');
     ok.textContent = i === D.ci ? 'Listo' : 'Elegir este color';
-    ok.onclick = function () { cerrarTela(); if (i !== D.ci) { D.ci = i; D.foto = 0; pintarColores(); pintarCarrusel(); pintarFicha(); } };
-    $('telav').style.display = 'block'; $('telav').scrollTop = 0;
+    ok.onclick = function () { cerrarTela(); if (i !== D.ci) elegirColor(i, true); };
+    $('telav').style.display = 'block'; $('telav').scrollTop = 0; marcarCapa();
   }
-  function cerrarTela() { $('telav').style.display = 'none'; }
-  $('telav_x').addEventListener('click', cerrarTela);
-  $('telav').addEventListener('click', function (e) { if (e.target === $('telav')) cerrarTela(); });
+  function cerrarTela() { $('telav').style.display = 'none'; capaCerrada(); }
+  $('telav_x').addEventListener('click', atras);
+  $('telav').addEventListener('click', function (e) { if (e.target === $('telav')) atras(); });
   $('telav_img').addEventListener('click', function () { if (this.querySelector('img')) this.classList.toggle('z'); });
 
   // ---------- Carrusel de fotos (se desliza con el dedo; flechas en computadora) ----------
-  function slide(src, alt) {
+  function slide(src, alt, cargarYa) {
     var sl = mk('div', 'sl');
     if (!src) { sl.textContent = 'Sin foto'; return sl; }
-    var im = document.createElement('img'); im.alt = alt || ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+    var im = document.createElement('img'); im.alt = alt || ''; im.loading = cargarYa ? 'eager' : 'lazy'; im.decoding = 'async'; im.draggable = false;
     im.onerror = function () { sl.textContent = 'Foto no disponible'; };
     im.src = src; sl.appendChild(im); return sl;
   }
   function armarPista(srcs, alt, ini, alTocar, alCambiar) {
     var pista = mk('div', 'pista'), lista = srcs.length ? srcs : [''];
     lista.forEach(function (s, i) {
-      var sl = slide(s, alt);
+      var sl = slide(s, alt, Math.abs(i - (ini || 0)) <= 1);
       if (s) sl.addEventListener('click', function () { alTocar(i, sl); });
       pista.appendChild(sl);
     });
@@ -1067,21 +1242,67 @@
     }
     return { pts: n > 1 ? pts : null, marca: marca };
   }
-  function pintarCarrusel() {
-    var c = colorActual(), cont = $('car'); cont.innerHTML = '';
-    cont.className = 'car' + (c.f.length > 1 ? ' multi' : '');
-    D.foto = 0;
-    var grandes = c.f.map(function (f) { return fotoDe(f, 'g'); }), ctl = null;
-    var r = armarPista(grandes, D.g.nombre, 0,
-      function (i) { abrirVisor(grandes, i); },
-      function (i) { D.foto = i; if (ctl) ctl.marca(i); });
+  // Todas las fotos de la versión, color por color; la tela va al final de su color.
+  function armarSlides(p) {
+    var l = [];
+    p.colores.forEach(function (c, ci) {
+      var fs = c.f.map(function (f) { return { src: fotoDe(f, 'g'), mini: fotoDe(f, 'c') }; });
+      var t = telaDe(p, c.id); if (t) fs.push({ src: fotoDe(t, 'g'), mini: fotoDe(t, 'c'), tela: true });
+      if (!fs.length) fs.push({ src: '', mini: '', vacio: true });
+      fs.forEach(function (x, k) { x.ci = ci; x.k = k; x.n = fs.length; l.push(x); });
+    });
+    return l;
+  }
+  var CARR = null;
+  function pintarCarrusel(alColor) {
+    var cont = $('car'); cont.innerHTML = '';
+    D.slides = armarSlides(D.p);
+    var ini = 0; if (alColor) D.slides.some(function (s, j) { if (s.ci === D.ci) { ini = j; return true; } return false; });
+    D.foto = ini;
+    cont.className = 'car' + (D.slides.length > 1 ? ' multi' : '');
+    var srcs = D.slides.map(function (s) { return s.src; });
+    var r = armarPista(srcs, D.g.nombre, ini,
+      function (i) { abrirVisor(srcs.filter(Boolean), srcs.slice(0, i).filter(Boolean).length); },
+      function (i) { if (i === D.foto) return; D.foto = i; var s = D.slides[i]; if (s && s.ci !== D.ci) elegirColor(s.ci, false); else marcarFoto(i); });
+    D.slides.forEach(function (s, i) {
+      var sl = r.pista.children[i];
+      if (s.vacio && sl) { sl.textContent = ''; pintarMuestra(sl, D.p.colores[s.ci].id, D.p.colores[s.ci].nombre); sl.appendChild(mk('span', 'sinf', 'Pronto, fotos de este color')); }
+      if (s.tela && sl) sl.appendChild(mk('span', 'tetq', 'Tela'));
+    });
     cont.appendChild(r.pista);
-    ctl = agregarControles(cont, r, 0);
-    if (ctl.pts) cont.appendChild(ctl.pts);
-    if (c.f.length) cont.appendChild(mk('span', 'verg', (c.f.length > 1 ? 'Desliza para ver más fotos · ' : '') + 'toca para ampliar'));
+    var fl = mk('button', 'fl a', '‹'), fr = mk('button', 'fl b', '›'); fl.type = fr.type = 'button';
+    fl.setAttribute('aria-label', 'Foto anterior'); fr.setAttribute('aria-label', 'Foto siguiente');
+    fl.addEventListener('click', function (e) { e.stopPropagation(); irFoto(D.foto - 1); });
+    fr.addEventListener('click', function (e) { e.stopPropagation(); irFoto(D.foto + 1); });
+    if (D.slides.length > 1) { cont.appendChild(fl); cont.appendChild(fr); }
+    var ctr = mk('div', 'ctr2'); cont.appendChild(ctr);
+    CARR = { pista: r.pista, ctr: ctr };
+    // miniaturas (computadora)
+    var mi = $('d_minis'); mi.innerHTML = '';
+    if (D.slides.length > 1) D.slides.forEach(function (s, i) {
+      var b = mk('button', 'mini'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1));
+      if (s.mini) b.style.backgroundImage = 'url("' + s.mini + '")'; else pintarMuestra(b, D.p.colores[s.ci].id, D.p.colores[s.ci].nombre);
+      b.addEventListener('click', function () { irFoto(i); });
+      mi.appendChild(b);
+    });
+    marcarFoto(ini);
+  }
+  function irFoto(i, suave) {
+    if (!CARR) return;
+    i = Math.max(0, Math.min(D.slides.length - 1, i));
+    CARR.pista.scrollTo({ left: i * CARR.pista.clientWidth, behavior: suave === false ? 'auto' : 'smooth' });
+  }
+  // «Negro · 2 de 4»: el color de la foto y cuál de sus fotos es.
+  function marcarFoto(i) {
+    var s = D.slides[i]; if (!s || !CARR) return;
+    var c = D.p.colores[s.ci];
+    CARR.ctr.textContent = (c.nombre ? c.nombre + ' · ' : '') + (s.tela ? 'tela' : (s.k + 1) + ' de ' + (s.n - (D.slides.some(function (x) { return x.ci === s.ci && x.tela; }) ? 1 : 0)));
+    CARR.ctr.style.display = D.slides.length > 1 || c.nombre ? '' : 'none';
+    var mi = $('d_minis').children; for (var k = 0; k < mi.length; k++) mi[k].className = 'mini' + (k === i ? ' on' : '');
+    var m = mi[i]; if (m && m.parentNode) { var pn = m.parentNode; if (m.offsetLeft < pn.scrollLeft || m.offsetLeft + m.offsetWidth > pn.scrollLeft + pn.clientWidth) pn.scrollLeft = m.offsetLeft - 8; }
   }
   function abrirVisor(srcs, ini) {
-    var v = $('visor'); v.innerHTML = ''; v.style.display = 'block';
+    var v = $('visor'); v.innerHTML = ''; v.style.display = 'block'; marcarCapa();
     var ctl = null;
     var r = armarPista(srcs, D.g ? D.g.nombre : '', ini,
       function (i, sl) { sl.classList.toggle('z'); if (sl.classList.contains('z')) { sl.scrollLeft = (sl.scrollWidth - sl.clientWidth) / 2; sl.scrollTop = (sl.scrollHeight - sl.clientHeight) / 3; } },
@@ -1090,102 +1311,170 @@
     ctl = agregarControles(v, r, ini);
     if (ctl.pts) v.appendChild(ctl.pts);
     var x = mk('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar fotos');
-    x.addEventListener('click', cerrarVisor); v.appendChild(x); x.focus();
+    x.addEventListener('click', atras); v.appendChild(x); x.focus();
   }
-  function cerrarVisor() { $('visor').style.display = 'none'; $('visor').innerHTML = ''; }
+  function cerrarVisor() { $('visor').style.display = 'none'; $('visor').innerHTML = ''; capaCerrada(); }
 
-  // ---------- Compartir un producto ----------
+  // ---------- Compartir un producto (abre el color que se está viendo) ----------
   $('compartir').addEventListener('click', function () {
     var g = D.g; if (!g) return;
     var c = colorActual();
     var url = BASE + '?g=' + g.id + (g.productos.length > 1 ? '&v=' + D.p.id : '') + (c && c.id ? '&c=' + c.id : '');
-    var txt = (DATA.negocio.nombre ? DATA.negocio.nombre + ': ' : '') + g.nombre + (D.p.etiqueta ? ' (' + D.p.etiqueta + ')' : '') + ' · desde ' + sol(D.p.min);
+    var txt = (DATA.negocio.nombre ? DATA.negocio.nombre + ': ' : '') + g.nombre + (D.p.etiqueta ? ' (' + D.p.etiqueta + ')' : '') + (c && c.nombre ? ' · ' + c.nombre : '') + ' · desde ' + sol(D.p.min);
     if (navigator.share) { navigator.share({ title: g.nombre, text: txt, url: url }).catch(function () { }); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(txt + '\n' + url), '_blank', 'noopener');
   });
 
+  // ---------- Talla y cantidad ----------
+  function tallaElegida() { var r = null; colorActual().tallas.forEach(function (t) { if (t.v.talla_id === D.talla && t.s > 0) r = t; }); return r; }
+  function maxAgregar() { var t = tallaElegida(); return t ? Math.max(0, t.s - qCarro(t.v.id)) : 10; }
   function pintarFicha() {
     var c = colorActual(), ts = $('d_tallas'); ts.innerHTML = '';
-    var precios = c.tallas.map(function (x) { return x.p; }), varia = Math.min.apply(null, precios) !== Math.max.apply(null, precios);
-    // tallas del producto en cualquier color: las que este color no tiene salen agotadas en su lugar
+    var precios = c.tallas.filter(function (x) { return x.s > 0; }).map(function (x) { return x.p; }), varia = Math.min.apply(null, precios) !== Math.max.apply(null, precios);
+    // tallas del producto en cualquier color: las que este color no tiene salen tachadas
     var todas = {}; D.p.variantes.forEach(function (v) { if (TAL[v.talla_id]) todas[v.talla_id] = TAL[v.talla_id]; });
     var aqui = {}; c.tallas.forEach(function (t) { aqui[t.v.talla_id] = t; });
-    var filas = Object.keys(todas).map(function (k) { return { o: todas[k].o, nombre: todas[k].nombre, t: aqui[k] || null }; });
-    if (!filas.length) filas = c.tallas.map(function (t) { return { o: t.o, nombre: t.t, t: t }; });
+    var filas = Object.keys(todas).map(function (k) { return { id: k, o: todas[k].o, nombre: todas[k].nombre, t: aqui[k] || null }; });
+    if (!filas.length) filas = c.tallas.map(function (t) { return { id: t.v.talla_id, o: t.o, nombre: t.t, t: t }; });
     filas.sort(function (a, b) { return a.o - b.o; });
+    if (!tallaElegida()) D.talla = '';
+    // Una sola talla con stock: ya elegida (un toque menos).
+    var con = filas.filter(function (fi) { return fi.t && fi.t.s > 0; });
+    if (!D.talla && con.length === 1) D.talla = con[0].id;
     filas.forEach(function (fi) {
-      var t = fi.t;
-      if (!t || t.s <= 0) {
-        var fa = mk('div', 'tr ag'), la = mk('div', 'tl');
-        la.appendChild(mk('b', '', fi.nombre ? 'Talla ' + fi.nombre : 'Talla única')); la.appendChild(mk('span', '', 'Agotada'));
-        fa.appendChild(la); ts.appendChild(fa); return;
+      var t = fi.t, ag = !t || t.s <= 0;
+      var w = mk('div', 'tw');
+      var b = mk('button', 'top', fi.nombre || 'Única'); b.type = 'button';
+      if (ag) { b.disabled = true; b.className = 'top ag'; b.setAttribute('aria-label', 'Talla ' + (fi.nombre || 'única') + ' agotada'); }
+      else {
+        b.setAttribute('aria-pressed', D.talla === fi.id ? 'true' : 'false');
+        var q = qCarro(t.v.id); if (q) b.appendChild(mk('span', 'bd', q));
+        b.addEventListener('click', function () { D.talla = D.talla === fi.id ? '' : fi.id; D.q = Math.max(1, Math.min(D.q, maxAgregar() || 1)); $('d_tallas').classList.remove('falta'); pintarFicha(); });
       }
-      var q = qCarro(t.v.id);
-      var f = mk('div', 'tr' + (q ? ' on' : '') + (S.ta && norm(t.t) === norm(S.ta) ? ' ta' : ''));
-      var tl = mk('div', 'tl');
-      tl.appendChild(mk('b', '', (t.t ? 'Talla ' + t.t : 'Talla única') + (varia ? ' · ' + sol(t.p) : '')));
-      tl.appendChild(mk('span', t.s <= 3 ? 'poco' : '', t.s <= 3 ? 'Quedan ' + t.s : ''));
-      var cant = mk('div', 'cant');
-      var menos = mk('button', '', '−'); menos.type = 'button'; menos.setAttribute('aria-label', 'Menos'); menos.disabled = q <= 0;
-      var n = mk('span', '', q);
-      var mas = mk('button', '', '+'); mas.type = 'button'; mas.setAttribute('aria-label', 'Más'); mas.disabled = q >= t.s;
-      menos.addEventListener('click', function () { fijarCarro(t.v.id, qCarro(t.v.id) - 1); });
-      mas.addEventListener('click', function () { fijarCarro(t.v.id, qCarro(t.v.id) + 1); });
-      cant.appendChild(menos); cant.appendChild(n); cant.appendChild(mas);
-      f.appendChild(tl); f.appendChild(cant); ts.appendChild(f);
+      w.appendChild(b);
+      if (!ag && varia) w.appendChild(mk('small', '', sol(t.p)));
+      else if (!ag && t.s <= 3) w.appendChild(mk('small', 'poco', 'Quedan ' + t.s));
+      else if (ag) w.appendChild(mk('small', '', 'Agotada'));
+      if (!ag && varia && t.s <= 3) w.appendChild(mk('small', 'poco', 'Quedan ' + t.s));
+      ts.appendChild(w);
     });
+    var mx = maxAgregar();
+    if (D.q > mx && mx > 0) D.q = mx;
+    if (D.q < 1) D.q = 1;
+    $('d_q').value = D.q; $('d_menos').disabled = D.q <= 1; $('d_mas').disabled = D.q >= Math.max(1, mx);
     pintarPrecio();
   }
+  $('d_menos').addEventListener('click', function () { D.q = Math.max(1, D.q - 1); pintarFicha(); });
+  $('d_mas').addEventListener('click', function () { D.q = Math.min(Math.max(1, maxAgregar()), D.q + 1); pintarFicha(); });
+  $('d_q').addEventListener('change', function () { var v = parseInt(this.value, 10); D.q = v > 0 ? Math.min(v, Math.max(1, maxAgregar())) : 1; pintarFicha(); });
+  $('d_q').addEventListener('focus', function () { this.select(); });
 
   function pintarPrecio() {
-    var g = D.g, p = D.p, c = colorActual();
+    var g = D.g, p = D.p, c = colorActual(), te = tallaElegida();
     var precios = c.tallas.filter(function (x) { return x.s > 0; }).map(function (x) { return x.p; });
     var min = Math.min.apply(null, precios), max = Math.max.apply(null, precios);
-    $('d_precio').textContent = min !== max ? 'Desde ' + sol(min) : sol(min);
+    $('d_precio').textContent = te ? sol(te.p) : (min !== max ? 'Desde ' + sol(min) : sol(min));
     $('d_cm').textContent = [g.cat, p.etiqueta].filter(Boolean).join(' · ');
     $('d_tela').textContent = g.composicion || '';
     var gu = guiaDe(g, p); $('d_guia').style.display = gu ? '' : 'none';
+    var orden = (g.packs || []).slice().sort(function (a, b) { return a.cantidad - b.cantidad; });
+    $('d_pkt').textContent = orden.length ? 'Pack ' + orden[0].cantidad + ' x ' + sol(orden[0].precio) : '';
+    $('d_pkt').style.display = orden.length ? '' : 'none';
 
-    var r = delGrupo(g), u = r.u, desc = r.desc, total = Math.round((r.suma - desc) * 100) / 100;
-    var pk = $('d_packs');
-    if ((g.packs || []).length) {
-      // Recuadro destacado encima de las tallas: la oferta y cuánto falta para el siguiente pack.
+    // Debajo de la cantidad: la oferta del pack y cuánto falta, con lo que ya está en el pedido.
+    var r = delGrupo(g), u = r.u, pk = $('d_packs');
+    if (orden.length) {
       pk.style.display = 'block'; pk.innerHTML = '';
-      var orden = g.packs.slice().sort(function (a, b) { return a.cantidad - b.cantidad; }), logrado = null;
       var ofe = mk('div', 'pk-t'); ofe.appendChild(ico('sell', 18));
       ofe.appendChild(mk('b', '', orden.map(function (k) { return k.cantidad + ' x ' + sol(k.precio); }).join(' · ')));
       pk.appendChild(ofe);
+      var precio = te ? te.p : min, s = siguientePack(g, r), av = mk('div', 'avz'), logrado = null;
       orden.forEach(function (k) { if (u >= k.cantidad) logrado = k; });
-      var s = siguientePack(g, r), av = mk('div', 'avz');
       if (!u) {
-        av.className = 'nota';
-        av.textContent = 'Combina ' + (g.productos.length > 1 ? 'versiones, ' : '') + 'colores y tallas de ' + g.nombre + '.';
-      } else if (s) av.textContent = 'Llevas ' + u + ' · ' + textoSiguiente(s).replace(/^Agrega/, 'agrega');
-      else av.textContent = '✓ Ya tienes el precio de pack' + (logrado ? ' (' + logrado.cantidad + ' x ' + sol(logrado.precio) + ')' : '');
-      pk.appendChild(av);
+        var k0 = orden[0], ah = Math.round((k0.cantidad * precio - Number(k0.precio)) * 100) / 100;
+        av.textContent = 'Lleva ' + k0.cantidad + ' y pagas ' + sol(k0.precio) + (ah > 0 ? ' · ahorras ' + sol(ah) : '');
+        pk.appendChild(av);
+        pk.appendChild(mk('div', 'nota', 'Combina ' + (g.productos.length > 1 ? 'versiones, ' : '') + 'colores y tallas de ' + g.nombre + '.'));
+      } else {
+        if (s) av.textContent = 'Llevas ' + u + ' · ' + textoSiguiente(s).replace(/^Agrega/, 'agrega');
+        else av.textContent = '✓ Ya tienes el precio de pack' + (r.desc > 0 ? ' · ahorras ' + sol(r.desc) : (logrado ? ' (' + logrado.cantidad + ' x ' + sol(logrado.precio) + ')' : ''));
+        pk.appendChild(av);
+      }
     } else pk.style.display = 'none';
 
-    var tt = $('d_total'); tt.innerHTML = '';
-    if (u) {
-      tt.appendChild(document.createTextNode('De ' + g.nombre + ' (' + u + (u === 1 ? ' prenda' : ' prendas') + '): '));
-      tt.appendChild(mk('b', '', sol(total)));
-      if (desc > 0) tt.appendChild(mk('span', 'ahorro', '  · ahorras ' + sol(desc) + ' con pack'));
-    }
+    // Barra fija: a la izquierda el total del pedido y el ahorro; a la derecha «Agregar al pedido».
     var tc = totalesCarro(), bt = $('dbar_t'), ok = $('dbar_ok');
     bt.innerHTML = '';
-    if (!CART.length) { bt.textContent = 'Elige talla y cantidad'; ok.setAttribute('aria-disabled', 'true'); }
-    else {
-      bt.appendChild(document.createTextNode('Tu pedido'));
-      bt.appendChild(mk('b', '', tc.unidades + (tc.unidades === 1 ? ' prenda' : ' prendas') + ' · ' + sol(tc.total)));
-      ok.setAttribute('aria-disabled', 'false');
+    if (CART.length) {
+      bt.appendChild(mk('b', '', sol(tc.total)));
+      bt.appendChild(mk('span', tc.ahorro > 0 ? 'ahorro' : '', tc.ahorro > 0 ? 'Ahorras ' + sol(tc.ahorro) + ' con packs' : tc.unidades + (tc.unidades === 1 ? ' prenda' : ' prendas') + ' en tu pedido'));
+    } else {
+      bt.appendChild(mk('b', '', te ? sol(te.p * D.q) : (min !== max ? 'Desde ' + sol(min) : sol(min))));
+      bt.appendChild(mk('span', '', te ? (D.q === 1 ? '1 prenda' : D.q + ' prendas') : 'Elige tu talla'));
     }
+    var sinStock = te && maxAgregar() <= 0;
+    ok.textContent = sinStock ? 'Ya tienes todas' : 'Agregar al pedido';
+    ok.setAttribute('aria-disabled', sinStock ? 'true' : 'false');
+    var n = tc.unidades; $('d_bolsa_n').textContent = n || ''; $('d_bolsa_n').style.display = n ? '' : 'none';
   }
-  $('dbar_ok').addEventListener('click', function () { if (this.getAttribute('aria-disabled') !== 'true') abrirCarro(); });
+  $('dbar_ok').addEventListener('click', function () {
+    if (this.getAttribute('aria-disabled') === 'true') return;
+    var te = tallaElegida(), w = $('d_tallas');
+    if (!te) {
+      w.classList.remove('falta'); void w.offsetWidth; w.classList.add('falta');
+      try { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      aviso('Elige tu talla'); return;
+    }
+    var antes = qCarro(te.v.id);
+    fijarCarro(te.v.id, antes + D.q);
+    var puso = qCarro(te.v.id) - antes;
+    if (puso <= 0) return;
+    var c = colorActual();
+    avisoAgregado('✓ Agregado: ' + [c.nombre, te.t ? te.t : '', String(puso)].filter(Boolean).join(' · '));
+    var b = $('d_bolsa'); b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta');
+    D.q = 1; pintarFicha();
+  });
+  function avisoAgregado(t) {
+    var x = $('toast'); x.innerHTML = ''; x.appendChild(mk('span', '', t));
+    var v = mk('button', 'tver', 'Ver pedido'); v.type = 'button';
+    v.addEventListener('click', function () { x.style.display = 'none'; abrirCarro(); });
+    x.appendChild(v); x.style.display = 'flex'; x.classList.add('con');
+    clearTimeout(toastT); toastT = setTimeout(function () { x.style.display = 'none'; x.classList.remove('con'); }, 3600);
+  }
 
   // Detalles: descripción, características, composición y cuidados
-  var CUIDADOS = { lavar_frio: ['ac_unit', 'Lavar en frío'], lavar_mano: ['back_hand', 'Lavar a mano'], lavar_reves: ['flip', 'Lavar al revés'],
-    no_lejia: ['block', 'No usar lejía'], no_secadora: ['mode_fan_off', 'No usar secadora'], secar_sombra: ['wb_shade', 'Secar a la sombra'],
-    planchar_bajo: ['iron', 'Planchar a temperatura baja'], no_planchar: ['do_not_disturb_on', 'No planchar'], no_seco: ['dry_cleaning', 'No lavar en seco'] };
+  // Cuidados con los símbolos de la etiqueta (032), en el orden de la etiqueta.
+  // Misma cuadrícula de 24 que la app (lib/pantallas/productos/cuidados.dart).
+  var CUIDADOS = [
+    ['lavar_30', 'Lavar a 30 °C'], ['lavar_40', 'Lavar a 40 °C'], ['lavar_mano', 'Lavar a mano'], ['no_lavar', 'No lavar'],
+    ['lejia_si', 'Se puede usar lejía'], ['no_lejia', 'No usar lejía'],
+    ['secadora_baja', 'Secadora a temperatura baja'], ['secadora_normal', 'Secadora normal'], ['no_secadora', 'No usar secadora'],
+    ['planchar_bajo', 'Planchar a temperatura baja'], ['planchar_medio', 'Planchar a temperatura media'], ['planchar_alto', 'Planchar a temperatura alta'], ['no_planchar', 'No planchar'],
+    ['seco_si', 'Se puede lavar en seco'], ['no_seco', 'No lavar en seco'],
+    ['lavar_reves', 'Lavar al revés'], ['secar_sombra', 'Secar a la sombra']];
+  function svgCuidado(k) {
+    var tina = '<path d="M3 8 L5.5 20 H18.5 L21 8"/><path d="M3 8 Q4.5 5.6 6 8 T9 8 T12 8 T15 8 T18 8 T21 8"/>';
+    var x = '<path d="M3 3.5 L21 20.5 M21 3.5 L3 20.5"/>';
+    var cuad = '<rect x="3" y="3" width="18" height="18" rx="1.5"/>';
+    var pl = '<path d="M3 18.5 C3.8 13.5 6 11 9.5 11 H20 V18.5 Z"/><path d="M7.5 11 V7 H20 V11"/>';
+    function pts(n, cx, y) { var s = ''; for (var i = 0; i < n; i++) s += '<circle cx="' + (cx + (i - (n - 1) / 2) * 3) + '" cy="' + y + '" r="1.45" fill="currentColor" stroke="none"/>'; return s; }
+    var d = {
+      lavar_30: tina + pts(1, 12, 14.5), lavar_40: tina + pts(2, 12, 14.5),
+      lavar_mano: tina + '<path d="M9 18 V13.5 M11 18 V12 M13 18 V12.5 M15 18 V14"/>', no_lavar: tina + x,
+      lejia_si: '<path d="M12 3.5 L21.5 20 H2.5 Z"/>', no_lejia: '<path d="M12 3.5 L21.5 20 H2.5 Z"/>' + x,
+      secadora_baja: cuad + '<circle cx="12" cy="12" r="6.3"/>' + pts(1, 12, 12), secadora_normal: cuad + '<circle cx="12" cy="12" r="6.3"/>' + pts(2, 12, 12),
+      no_secadora: cuad + '<circle cx="12" cy="12" r="6.3"/>' + x,
+      planchar_bajo: pl + pts(1, 13, 15), planchar_medio: pl + pts(2, 13, 15), planchar_alto: pl + pts(3, 13, 15), no_planchar: pl + x,
+      seco_si: '<circle cx="12" cy="12" r="8"/>', no_seco: '<circle cx="12" cy="12" r="8"/>' + x,
+      secar_sombra: cuad + '<path d="M3 9 L9 3 M3 13.5 L13.5 3"/>',
+      lavar_reves: '<path d="M8.5 4 L3.5 6.8 L5.2 10.5 L7.5 9.5 V20.5 H16.5 V9.5 L18.8 10.5 L20.5 6.8 L15.5 4 Q12 7 8.5 4 Z"/><path d="M10 15.5 A2.2 2.2 0 1 1 14 15.5 L14.6 13.6"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (d[k] || '') + '</svg>';
+  }
+  function cuidadosDe(g) {
+    var s = {}; (g.cuidados || []).forEach(function (k) { s[k === 'lavar_frio' ? 'lavar_30' : k] = 1; });
+    return CUIDADOS.filter(function (c) { return s[c[0]]; });
+  }
   function pintarDetalles() {
     var g = D.g, p = D.p, cont = $('d_det'); cont.innerHTML = '';
     function seccion(titulo, abierta) {
@@ -1206,12 +1495,15 @@
         d1.appendChild(dl);
       }
     }
-    var cu = (g.cuidados || []).filter(function (k) { return CUIDADOS[k]; });
+    var cu = cuidadosDe(g);
     if (g.composicion || cu.length) {
-      var d2 = seccion('Composición y cuidados', false);
+      var d2 = seccion(g.composicion && cu.length ? 'Composición y cuidados' : (cu.length ? 'Cuidados' : 'Composición'), cu.length > 0);
       if (g.composicion) d2.appendChild(mk('p', '', g.composicion));
-      cu.forEach(function (k) { var r = mk('div', 'cu'); r.appendChild(ico(CUIDADOS[k][0])); r.appendChild(document.createTextNode(CUIDADOS[k][1])); d2.appendChild(r); });
-      if (cu.length) d2.appendChild(mk('p'));
+      if (cu.length) {
+        var fila = mk('div', 'cuis');
+        cu.forEach(function (c) { var r = mk('div', 'cui'); r.innerHTML = svgCuidado(c[0]); r.appendChild(mk('span', '', c[1])); fila.appendChild(r); });
+        d2.appendChild(fila);
+      }
     }
   }
 
@@ -1267,12 +1559,12 @@
       c.appendChild(box);
       c.appendChild(mk('div', 'nota', 'Mide la prenda que mejor te queda y compárala con la tabla.'));
     }
-    $('guia').style.display = 'block'; $('guia').scrollTop = 0;
+    $('guia').style.display = 'block'; $('guia').scrollTop = 0; marcarCapa();
   }
-  function cerrarGuia() { $('guia').style.display = 'none'; }
+  function cerrarGuia() { $('guia').style.display = 'none'; capaCerrada(); }
   $('d_guia').addEventListener('click', abrirGuia);
-  $('guia_x').addEventListener('click', cerrarGuia);
-  $('guia').addEventListener('click', function (e) { if (e.target === $('guia')) cerrarGuia(); });
+  $('guia_x').addEventListener('click', atras);
+  $('guia').addEventListener('click', function (e) { if (e.target === $('guia')) atras(); });
 
   // Si dejan la página abierta, se actualiza al volver (stock al día)
   document.addEventListener('visibilitychange', function () {
@@ -1290,7 +1582,7 @@
   function guardarCarro() { guardar('pedido_v2', CART); }
   var toastT = 0;
   function aviso(t) {
-    var x = $('toast'); x.textContent = t; x.style.display = 'block';
+    var x = $('toast'); x.classList.remove('con'); x.textContent = t; x.style.display = 'block';
     clearTimeout(toastT); toastT = setTimeout(function () { x.style.display = 'none'; }, 2400);
   }
   function qCarro(v) { var q = 0; CART.forEach(function (it) { if (it.v === v) q = it.q; }); return q; }
@@ -1413,9 +1705,8 @@
         bt.addEventListener('click', function () {
           // Abre el producto en la versión y el color de la última prenda de este grupo.
           var ult = null; CART.forEach(function (it) { var x = VAR[it.v]; if (x && x.g === g) ult = x; });
-          cerrarCarro();
           var pi = ult ? g.productos.indexOf(ult.p) : 0, ci = ult ? ult.p.colores.indexOf(ult.c) : 0;
-          abrir(g, pi, ci);
+          abrir(g, pi, ci); cerrarCarro();
         });
         av.appendChild(bt); cont.appendChild(av);
       } else if (r.desc > 0) {
@@ -1469,8 +1760,8 @@
         try { localStorage.removeItem('pedido_pend'); } catch (e) { }
         CART = []; guardarCarro(); $('c_nota').value = '';
         ENVIANDO = false; bt.lastChild.textContent = 'Pedir por WhatsApp';
-        cerrarCarro(); if ($('det').style.display === 'block') cerrar();
-        pintarBarra(); mostrarListo(r, url); pintarUltimo();
+        mostrarListo(r, url); cerrarCarro(); if ($('det').style.display === 'block') cerrar();
+        pintarBarra(); pintarUltimo();
         if (ventana) ventana.location.href = url; else location.href = url;
       })
       .catch(function (e) {
@@ -1485,10 +1776,10 @@
     $('listo_num').textContent = r.numero;
     $('listo_tx').textContent = 'Total ' + sol(r.total) + (Number(r.descuento) > 0 ? ' (ahorras ' + sol(r.descuento) + ' con packs)' : '') + '. Envía el mensaje por WhatsApp para confirmarlo.';
     $('listo_wa').href = url;
-    $('listo').style.display = 'block'; document.body.style.overflow = 'hidden';
+    $('listo').style.display = 'block'; document.body.style.overflow = 'hidden'; marcarCapa();
   }
-  function cerrarListo() { $('listo').style.display = 'none'; document.body.style.overflow = ''; }
-  $('listo_ok').addEventListener('click', cerrarListo);
+  function cerrarListo() { $('listo').style.display = 'none'; document.body.style.overflow = ''; capaCerrada(); }
+  $('listo_ok').addEventListener('click', atras);
   // Último pedido (si volvió del chat sin enviarlo, puede abrirlo otra vez durante 1 día)
   function pintarUltimo() {
     var u = leer('pedido_ultimo', null), box = $('ultimo'); box.innerHTML = '';
@@ -1500,15 +1791,16 @@
 
   function abrirCarro() {
     $('cart_err').textContent = ''; pintarCarro(); $('cart').style.display = 'block'; $('cart').scrollTop = 0;
-    document.body.style.overflow = 'hidden'; document.body.classList.add('encarro');   // sin la ✕ del producto detrás
+    document.body.style.overflow = 'hidden'; document.body.classList.add('encarro'); marcarCapa();
   }
   function cerrarCarro() {
     $('cart').style.display = 'none'; document.body.classList.remove('encarro');
     if ($('det').style.display !== 'block') document.body.style.overflow = '';
+    capaCerrada();
   }
   $('verCarro').addEventListener('click', abrirCarro);
-  $('cart_x').addEventListener('click', cerrarCarro);
-  $('cart_seguir').addEventListener('click', cerrarCarro);
+  $('cart_x').addEventListener('click', atras);
+  $('cart_seguir').addEventListener('click', atras);
   $('cart_vaciar').addEventListener('click', function () {
     if (!window.confirm('¿Vaciar tu pedido? Se quitan todas las prendas.')) return;
     CART = []; guardarCarro(); pintarBarra(); pintarCarro(); cerrarCarro();
