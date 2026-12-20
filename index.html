@@ -954,6 +954,13 @@
   $('lupa').addEventListener('click', function () { cabMostrar(true); setTimeout(function () { try { $('q').focus(); } catch (e) { } }, 60); });
   $('q').addEventListener('input', function () { S.q = this.value; chips(); dibujar(); });
 
+  // Pack de la tarjeta (033): el que el dueño marcó con ★ o, si no hay, el de mayor cantidad.
+  function packTarjeta(g) {
+    var ps = g.packs || [], d = DATA.packs_destacados && DATA.packs_destacados[g.id];
+    if (!ps.length) return null;
+    if (d) { var m = ps.filter(function (k) { return k.cantidad === d; })[0]; if (m) return m; }
+    return ps.reduce(function (a, b) { return b.cantidad > a.cantidad ? b : a; });
+  }
   function pasaFiltros(g) {
     return Object.keys(S.f).every(function (a) {
       return g.productos.some(function (p) { return p.caracteristicas.some(function (c) { return c.valor_id === S.f[a]; }); });
@@ -993,7 +1000,7 @@
       if (fs.length > 1) { var dt = mk('div', 'dots'); dt.appendChild(mk('i')); dt.appendChild(mk('i')); f.appendChild(dt); }
     } else f.textContent = 'Sin foto';
     var stock = 0; g.productos.forEach(function (x) { x.colores.forEach(function (cc) { cc.tallas.forEach(function (t) { stock += t.s; }); }); });
-    var pk = (g.packs || [])[0] || null;
+    var pk = packTarjeta(g);
     if (!chica) {
       var et = mk('div', 'etqs');
       if (g.nuevo) et.appendChild(mk('span', 'etiq nue', 'Nuevo'));
@@ -1052,7 +1059,7 @@
       if (fs.length > 1) { var dt = mk('div', 'dots'); dt.appendChild(mk('i')); dt.appendChild(mk('i')); f.appendChild(dt); }
     } else { f.classList.add('sinfoto'); pintarMuestra(f, c.id, c.nombre, telaGrupo(g, c.id)); }
     var stock = 0; c.tallas.forEach(function (t) { stock += t.s; });
-    var pk = (g.packs || [])[0] || null, et = mk('div', 'etqs');
+    var pk = packTarjeta(g), et = mk('div', 'etqs');
     if (g.nuevo) et.appendChild(mk('span', 'etiq nue', 'Nuevo'));
     if (pk) et.appendChild(mk('span', 'etiq pk', 'Pack ' + pk.cantidad + ' x ' + sol(pk.precio)));
     if (stock > 0 && stock <= 3) et.appendChild(mk('span', 'etiq ult', 'Últimas'));
