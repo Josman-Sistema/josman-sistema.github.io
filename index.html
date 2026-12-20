@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=arrow_back,arrow_upward,chat,check_circle,chevron_right,close,dark_mode,expand_more,favorite,grid_view,home,light_mode,local_shipping,payments,receipt_long,search,sell,share,shopping_bag,straighten,tune,zoom_in&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=arrow_back,arrow_upward,chat,check_circle,chevron_right,close,dark_mode,expand_more,favorite,grid_view,home,light_mode,local_shipping,notifications,payments,receipt_long,search,sell,share,shopping_bag,straighten,tune,zoom_in&display=block" rel="stylesheet">
 <script src="config.js"></script>
 <style>
   :root {
@@ -298,6 +298,13 @@
   .mt2 label { display:block; font-weight:600; margin-bottom:6px; }
   .mt2 .r { margin-top:8px; font-weight:600; color:var(--verde); }
   .err { color:#9A4B42; font-weight:600; font-size:14px; margin-top:8px; }
+  #avis { display:none; position:fixed; inset:0; z-index:72; background:rgba(0,0,0,.55); overflow-y:auto; }
+  #avis h2 { margin:0 0 8px; font-size:22px; }
+  #avis .acepto { display:flex; gap:10px; align-items:flex-start; margin-top:12px; font-size:13px; color:var(--suave); line-height:1.4; }
+  #avis .acepto input { width:20px; height:20px; flex:0 0 20px; accent-color:var(--verde); margin:0; }
+  #avis .pedir { margin-top:14px; width:100%; }
+  .tw button.avis { margin-top:3px; border:0; background:none; padding:2px 4px; font:inherit; font-size:11px; font-weight:700; color:var(--verde); text-decoration:underline; cursor:pointer; }
+  .tw small.ya { color:var(--verde); font-weight:700; }
   .err:empty { display:none; }
   #listo { display:none; position:fixed; inset:0; z-index:75; background:rgba(0,0,0,.55); overflow-y:auto; }
   #listo .hoja { text-align:center; padding-top:40px; }
@@ -668,6 +675,19 @@
     <button type="button" class="cerrar" id="guia_x" aria-label="Cerrar">×</button>
     <h2 class="serif" id="guia_t">Guía de tallas</h2>
     <div id="guia_c"></div>
+  </div>
+</div>
+
+<div id="avis" role="dialog" aria-modal="true" aria-label="Avísame cuando vuelva">
+  <div class="hoja">
+    <button type="button" class="cerrar" id="avis_x" aria-label="Cerrar">×</button>
+    <h2 class="serif">Avísame cuando vuelva</h2>
+    <p class="cm" id="avis_p"></p>
+    <input class="campo" id="avis_cel" type="tel" inputmode="numeric" maxlength="15" placeholder="Tu celular (WhatsApp)" autocomplete="tel">
+    <input class="campo" id="avis_nom" type="text" maxlength="60" placeholder="Tu nombre (opcional)" autocomplete="name">
+    <label class="acepto"><input type="checkbox" id="avis_ok"><span id="avis_txt"></span></label>
+    <div class="err" id="avis_err"></div>
+    <button type="button" class="pedir" id="avis_btn"><span class="ms">notifications</span>Avísame</button>
   </div>
 </div>
 
@@ -1470,12 +1490,12 @@
   // Una sola entrada en el historial mientras haya algo abierto: el botón atrás cierra la
   // capa de arriba (foto en grande → tela → guía → pedido → ficha) y nunca sale del catálogo.
   var HIST = { puesto: false, ignorar: false };
-  var CAPAS = ['catp', 'visor', 'telav', 'guia', 'listo', 'cart', 'det'];
+  var CAPAS = ['catp', 'visor', 'telav', 'guia', 'avis', 'listo', 'cart', 'det'];
   function capasAbiertas() { return CAPAS.filter(function (id) { return $(id).style.display === 'block'; }); }
   function marcarCapa() { if (HIST.puesto) return; try { history.pushState({ josman: 1 }, ''); HIST.puesto = true; } catch (e) { } }
   function capaCerrada() { if (HIST.puesto && !capasAbiertas().length) { HIST.puesto = false; HIST.ignorar = true; history.back(); } }
   function cerrarCapa(id) {
-    if (id === 'visor') cerrarVisor(); else if (id === 'telav') cerrarTela(); else if (id === 'guia') cerrarGuia();
+    if (id === 'visor') cerrarVisor(); else if (id === 'telav') cerrarTela(); else if (id === 'guia') cerrarGuia(); else if (id === 'avis') cerrarAvis();
     else if (id === 'listo') cerrarListo(); else if (id === 'cart') cerrarCarro(); else if (id === 'det') cerrar(); else if (id === 'catp') cerrarCat();
   }
   function atras() { var a = capasAbiertas(); if (a.length) cerrarCapa(a[0]); }
@@ -1731,6 +1751,8 @@
       w.appendChild(b);
       if (!ag && varia) w.appendChild(mk('small', '', sol(t.p)));
       else if (!ag && t.s <= 3) w.appendChild(mk('small', 'poco', 'Quedan ' + t.s));
+      else if (ag && t && AVISAME.indexOf(t.v.id) >= 0) w.appendChild(mk('small', 'ya', 'Te avisaremos'));
+      else if (ag && t) { var av = mk('button', 'avis', 'Avísame'); av.type = 'button'; av.setAttribute('aria-label', 'Avísame cuando vuelva la talla ' + (fi.nombre || 'única')); av.addEventListener('click', function () { abrirAvis(t.v, fi.nombre); }); w.appendChild(av); }
       else if (ag) w.appendChild(mk('small', '', 'Agotada'));
       if (!ag && varia && t.s <= 3) w.appendChild(mk('small', 'poco', 'Quedan ' + t.s));
       ts.appendChild(w);
@@ -1939,6 +1961,41 @@
   function cerrarGuia() { $('guia').style.display = 'none'; capaCerrada(); }
   $('d_guia').addEventListener('click', abrirGuia);
   $('guia_x').addEventListener('click', atras);
+
+  // ---------- Avísame cuando vuelva (039) ----------
+  var AVISAME = leer('josman_avisame', []); if (!Array.isArray(AVISAME)) AVISAME = [];
+  var AV = null;
+  function abrirAvis(v, talla) {
+    var c = colorActual();
+    AV = v;
+    var neg = (DATA.negocio && DATA.negocio.nombre) || 'JOSMAN';
+    $('avis_p').textContent = D.g.nombre + (D.p.etiqueta ? ' · ' + D.p.etiqueta : '') + (c && c.nombre ? ' · ' + c.nombre : '') + ' · Talla ' + (talla || 'única') + ' está agotada. Te escribimos por WhatsApp apenas vuelva.';
+    $('avis_txt').textContent = 'Acepto que ' + neg + ' me escriba por WhatsApp para avisarme de esta prenda. Mi número no se usa para otra cosa.';
+    $('avis_err').textContent = '';
+    $('avis_cel').value = leer('josman_cel', '') || '';
+    $('avis_nom').value = leer('josman_nom', '') || $('c_nombre').value || '';
+    $('avis_ok').checked = false;
+    $('avis').style.display = 'block'; $('avis').scrollTop = 0; marcarCapa();
+    setTimeout(function () { if (!$('avis_cel').value) $('avis_cel').focus(); }, 50);
+  }
+  function cerrarAvis() { $('avis').style.display = 'none'; AV = null; capaCerrada(); }
+  $('avis_x').addEventListener('click', atras);
+  $('avis').addEventListener('click', function (e) { if (e.target === $('avis')) atras(); });
+  $('avis_btn').addEventListener('click', function () {
+    var cel = $('avis_cel').value.replace(/\D/g, ''); if (cel.length === 11 && cel.indexOf('51') === 0) cel = cel.slice(2);
+    var err = $('avis_err');
+    if (!/^9\d{8}$/.test(cel)) { err.textContent = 'Escribe tu celular de 9 dígitos (empieza con 9).'; $('avis_cel').focus(); return; }
+    if (!$('avis_ok').checked) { err.textContent = 'Marca que aceptas que te escribamos por WhatsApp.'; return; }
+    var b = this, v = AV, nom = $('avis_nom').value.trim();
+    b.disabled = true; err.textContent = '';
+    rpc('avisame_stock', { p: { variante_id: v.id, celular: cel, nombre: nom || null, acepta: true, dispositivo: DISP } }).then(function () {
+      guardar('josman_cel', cel); if (nom) guardar('josman_nom', nom);
+      if (AVISAME.indexOf(v.id) < 0) { AVISAME.push(v.id); guardar('josman_avisame', AVISAME.slice(-100)); }
+      atras(); pintarFicha(); aviso('Listo: te avisamos por WhatsApp cuando vuelva.');
+    }).catch(function (e) {
+      err.textContent = e.servidor ? e.message : 'No se pudo enviar. Revisa tu internet e inténtalo otra vez.';
+    }).then(function () { b.disabled = false; });
+  });
   $('guia').addEventListener('click', function (e) { if (e.target === $('guia')) atras(); });
 
   // Si dejan la página abierta, se actualiza al volver (stock al día)
