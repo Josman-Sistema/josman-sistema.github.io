@@ -283,9 +283,17 @@
   .rel .inf .pr { font-size:14px; }
   footer.pie { max-width:1100px; margin:0 auto; padding:24px 16px 120px; border-top:1px solid var(--linea); color:var(--suave); font-size:14px; text-align:center; }
   footer.pie b { display:block; color:var(--texto); font-size:16px; margin-bottom:4px; }
-  footer.pie .redes { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0; }
-  footer.pie a.red { display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--texto); border:1px solid var(--linea); background:var(--tarjeta); border-radius:999px; padding:8px 14px; font-size:14px; }
-  footer.pie a.red b { display:inline; font-size:14px; margin:0; font-family:"Poppins",system-ui,sans-serif; }
+  /* Redes: íconos oficiales (chicos) como botones; el usuario debajo. JOSMAN sigue siendo lo principal. */
+  footer.pie .redes { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 18px; margin:14px 0; }
+  footer.pie a.red { display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:var(--suave); font-size:12px; min-width:64px; }
+  footer.pie a.red .bola { width:44px; height:44px; border-radius:50%; background:var(--tarjeta); border:1px solid var(--linea); display:flex; align-items:center; justify-content:center; transition:transform .15s; }
+  footer.pie a.red:hover .bola { transform:scale(1.06); }
+  footer.pie a.red .bola img { width:22px; height:22px; }
+  img.wa { width:20px; height:20px; vertical-align:-4px; margin-right:8px; }
+  .fab img.wa { margin:0; }
+  .wa-nav { display:inline-flex; align-items:center; justify-content:center; }
+  .wa-nav img.wa { width:22px; height:22px; margin:0; }
+  :root[data-tema="oscuro"] .solo-claro, :root:not([data-tema="oscuro"]) .solo-oscuro { display:none; }
   #guia { display:none; position:fixed; inset:0; z-index:70; background:rgba(0,0,0,.55); overflow-y:auto; }
   #guia h2 { margin:0 0 12px; font-size:22px; }
   #guia img { width:100%; border-radius:12px; display:block; margin-bottom:12px; }
@@ -601,14 +609,14 @@
 </main>
 <footer class="pie" id="pie"></footer>
 
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><span class="ms" style="font-size:28px;font-variation-settings:'FILL' 1">chat</span></a>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><img class="wa" src="redes/whatsapp_blanco.png" alt="" style="width:28px;height:28px"></a>
 
 <div id="barra"><button type="button" id="verCarro"><span><span class="n" id="barra_n">0</span>Ver mi pedido</span><span id="barra_t"></span></button></div>
 
 <nav id="nav" class="vidrio" aria-label="Menú del catálogo">
   <button type="button" id="nav_ini" class="on"><span class="ms">home</span><span class="nt">Inicio</span></button>
   <button type="button" id="nav_cat"><span class="ms">grid_view</span><span class="nt">Categorías</span><i class="nb" id="nav_f"></i></button>
-  <a id="nav_chat" target="_blank" rel="noopener" style="display:none"><span class="ms">chat</span><span class="nt">Consultas</span></a>
+  <a id="nav_chat" target="_blank" rel="noopener" style="display:none"><span class="ms wa-nav"><img class="wa solo-claro" src="redes/whatsapp_negro.png" alt=""><img class="wa solo-oscuro" src="redes/whatsapp_blanco.png" alt=""></span><span class="nt">Consultas</span></a>
   <button type="button" id="nav_ped"><span class="ms">shopping_bag</span><span class="nt">Pedido</span><i class="nb" id="nav_n"></i></button>
 </nav>
 <button type="button" class="arriba vidrio" id="arriba" aria-label="Volver arriba"><span class="ms">arrow_upward</span></button>
@@ -642,7 +650,7 @@
       <div class="total" id="cart_tot"></div>
       <div class="pbtn">
         <button type="button" class="sec" id="cart_seguir">Seguir comprando</button>
-        <button type="button" class="pedir" id="cart_pedir" aria-disabled="true"><span class="ms">chat</span>Pedir por WhatsApp</button>
+        <button type="button" class="pedir" id="cart_pedir" aria-disabled="true"><img class="wa" src="redes/whatsapp_blanco.png" alt="">Pedir por WhatsApp</button>
       </div>
     </div>
   </div>
@@ -664,7 +672,7 @@
     <div class="etq">Tu pedido</div>
     <div class="num serif" id="listo_num"></div>
     <p class="cm" id="listo_tx"></p>
-    <a class="pedir" id="listo_wa" target="_blank" rel="noopener"><span class="ms">chat</span>Enviar por WhatsApp</a>
+    <a class="pedir" id="listo_wa" target="_blank" rel="noopener"><img class="wa" src="redes/whatsapp_blanco.png" alt="">Enviar por WhatsApp</a>
     <button type="button" class="sec" id="listo_ok">Seguir viendo el catálogo</button>
     <div class="nota">Si WhatsApp no se abrió solo, toca «Enviar por WhatsApp». Te respondemos por ahí.</div>
   </div>
@@ -1440,14 +1448,18 @@
     p.appendChild(mk('b', 'serif', n.nombre || ''));
     if (n.direccion) p.appendChild(mk('div', '', n.direccion));
     var r = mk('div', 'redes');
-    function red(nombre, usuario, url) {
+    // Cada red es un botón: su ícono oficial (chico) en un círculo y el usuario debajo.
+    function red(nombre, usuario, url, iconos) {
       var a = mk('a', 'red'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      a.appendChild(mk('b', '', nombre)); a.appendChild(document.createTextNode(usuario)); r.appendChild(a);
+      a.setAttribute('aria-label', nombre + ': ' + usuario); a.title = nombre;
+      var b = mk('span', 'bola');
+      iconos.forEach(function (x) { var im = document.createElement('img'); im.src = 'redes/' + x[0]; im.alt = ''; if (x[1]) im.className = x[1]; b.appendChild(im); });
+      a.appendChild(b); a.appendChild(document.createTextNode(usuario)); r.appendChild(a);
     }
-    if (n.whatsapp) { var w = mk('a', 'red'); w.href = $('fab').href; w.target = '_blank'; w.rel = 'noopener'; w.appendChild(ico('chat', 18)); w.appendChild(document.createTextNode('Escríbenos')); r.appendChild(w); }
-    if (n.instagram) red('Instagram', '@' + n.instagram, 'https://www.instagram.com/' + encodeURIComponent(n.instagram) + '/');
-    if (n.tiktok) red('TikTok', '@' + n.tiktok, 'https://www.tiktok.com/@' + encodeURIComponent(n.tiktok));
-    if (n.facebook) red('Facebook', n.facebook, 'https://www.facebook.com/' + encodeURIComponent(n.facebook));
+    if (n.whatsapp) red('WhatsApp', 'Escríbenos', $('fab').href, [['whatsapp.png']]);
+    if (n.instagram) red('Instagram', '@' + n.instagram, 'https://www.instagram.com/' + encodeURIComponent(n.instagram) + '/', [['instagram.png']]);
+    if (n.tiktok) red('TikTok', '@' + n.tiktok, 'https://www.tiktok.com/@' + encodeURIComponent(n.tiktok), [['tiktok.png', 'solo-claro'], ['tiktok_blanco.png', 'solo-oscuro']]);
+    if (n.facebook) red('Facebook', n.facebook, 'https://www.facebook.com/' + encodeURIComponent(n.facebook), [['facebook.png']]);
     if (r.firstChild) p.appendChild(r);
     var tm = mk('button', 'tema'); tm.type = 'button';
     tm.appendChild(ico(esOscuro() ? 'light_mode' : 'dark_mode', 18)); tm.appendChild(document.createTextNode(esOscuro() ? 'Modo claro' : 'Modo oscuro'));
